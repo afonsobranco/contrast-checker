@@ -416,6 +416,9 @@ export default function App() {
         .ib{background:none;border:none;cursor:pointer;transition:opacity .15s,transform .12s;padding:0}
         .ib:hover{opacity:.75}
         .ib:active{transform:scale(.96)}
+        .hub-link{text-decoration:none;min-height:36px;min-width:36px;justify-content:center}
+        .hub-link:focus-visible{outline:2px solid #4361ee;outline-offset:2px}
+        @media (max-width:520px){.hub-txt{display:none}.hub-link{padding:8px!important}}
         @keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
         .fi{animation:fi .22s ease forwards}
         @keyframes sd{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
@@ -428,12 +431,18 @@ export default function App() {
       <div style={{maxWidth:920,margin:"0 auto"}}>
 
         {/* HEADER */}
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:44}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:14,marginBottom:44}}>
           <div>
             <h1 style={{fontSize:26,fontWeight:500,letterSpacing:"-0.5px",lineHeight:1.1,margin:0}}>Contrast</h1>
             <p style={{color:T.sub,marginTop:5,fontSize:13,margin:"5px 0 0"}}>WCAG 2.1 · APCA (WCAG 3.0 draft)</p>
           </div>
-          <div style={{display:"flex",gap:8,alignItems:"center"}}>
+          <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
+            {/* Back to the hub */}
+            <a className="ib hub-link" href="https://afonsobranco.github.io/" title="All tools" aria-label="All tools"
+              style={{background:T.card,border:`0.5px solid ${T.border}`,borderRadius:10,padding:"8px 14px",color:T.text,display:"flex",alignItems:"center",gap:7,fontSize:13,fontWeight:500}}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span className="hub-txt">All tools</span>
+            </a>
             {/* Shortcuts */}
             <div style={{position:"relative"}}>
               <button className="ib" onClick={()=>setShowShortcuts(v=>!v)} title="Keyboard shortcuts (?)"
